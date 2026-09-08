@@ -1158,3 +1158,10 @@ ninja-keys::part(ninja-input-wrapper) {
   color: var(--global-theme-color);
   font-weight: 700;
 }
+
+// Equal-contribution note trailing the author list
+.publications ol.bibliography li .author .author-note {
+  font-size: 0.95em;
+  font-style: italic;
+  white-space: nowrap;
+}
