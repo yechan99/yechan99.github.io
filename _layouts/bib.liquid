@@ -163,8 +163,15 @@
     {% endif %}
     {% assign entrytype_text = entrytype | strip_html | strip %}
     {% capture periodical %}{{ entrytype }}{% if entrytype_text != "" and entryyear != "" %}, {% endif %}{{ entrymonth }}{{ entryyear }}{% endcapture %}
+    {% assign periodical_clean = periodical | strip %}
     <div class="periodical">
-      {{ periodical | strip }}
+      {%- if periodical_clean contains '(' and periodical_clean contains ')' -%}
+        {%- assign venue_head = periodical_clean | split: '(' -%}
+        {%- assign venue_tail = venue_head[1] | split: ')' -%}
+        {{ venue_head[0] }}(<span class="venue-abbr">{{ venue_tail[0] }}</span>){{ venue_tail[1] }}
+      {%- else -%}
+        {{ periodical_clean }}
+      {%- endif -%}
     </div>
     <div class="periodical">
       {{ entry.note | strip }}

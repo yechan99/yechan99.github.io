@@ -1153,7 +1153,8 @@ ninja-keys::part(ninja-input-wrapper) {
   -webkit-box-decoration-break: clone;
 }
 
-// Publication annotation in theme color
-.publications ol.bibliography li .annotation {
+// Conference acronym in the venue line
+.publications ol.bibliography li .periodical .venue-abbr {
   color: var(--global-theme-color);
+  font-weight: 700;
 }
