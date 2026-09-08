@@ -6,7 +6,7 @@ subtitle: Ph.D. Student in CSE @ <a href="https://mip.postech.ac.kr">MIP Lab</a>
 
 profile:
   align: right
-  image: me.jpg
+  image: yechan.jpg
   image_circular: true # crops the image to make it circular1
   # more_info: >
   #   <p>555 your office number</p>

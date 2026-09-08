@@ -740,8 +740,8 @@ footer.sticky-bottom {
 
       .links {
         a.btn {
-          color: var(--global-text-color);
-          border: 1px solid var(--global-text-color);
+          color: var(--global-theme-color);
+          border: 1px solid var(--global-theme-color);
           padding-left: 1rem;
           padding-right: 1rem;
           padding-top: 0.25rem;
@@ -749,8 +749,9 @@ footer.sticky-bottom {
           margin-left: 0;
 
           &:hover {
-            color: var(--global-theme-color);
-            border-color: var(--global-theme-color);
+            color: var(--global-hover-text-color);
+            background-color: var(--global-hover-color);
+            border-color: var(--global-hover-color);
           }
         }
         a.award.btn {
@@ -1133,4 +1134,26 @@ ninja-keys::part(ninja-input) {
 }
 ninja-keys::part(ninja-input-wrapper) {
   background: var(--global-bg-color);
+}
+
+// Publication award — marker highlight
+.award-line {
+  margin: 0.15rem 0 0.1rem;
+  line-height: 1.75;
+}
+
+.award-mark {
+  display: inline;
+  padding: 0.05em 0.22em 0.12em;
+  font-size: 0.95em;
+  color: var(--global-text-color);
+  background-image: linear-gradient(to bottom, transparent 52%, var(--global-award-highlight) 52%);
+  background-repeat: no-repeat;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+// Publication annotation in theme color
+.publications ol.bibliography li .annotation {
+  color: var(--global-theme-color);
 }
