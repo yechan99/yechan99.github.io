@@ -7,6 +7,9 @@ module Jekyll
 		    input = input.gsub(/^.*\b#{keyword}\b *= *\{.*$\n/, '')
 	    end
 
+      # "Hwang*, Yechan" marks equal contribution on the page; drop the "*" from the copyable BibTeX.
+      input = input.gsub(/^(\s*author *= *\{.*)$/) { $1.delete('*') }
+
       return input
     end
   end
