@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HyperCAPE: Learning Higher-Order Keypoint Structures for Category-Agnostic Pose Estimation</title>
+    <meta
+      name="description"
+      content="HyperCAPE learns a latent hypergraph over semantic keypoints for category-agnostic pose estimation. ICLR 2027."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="HyperCAPE: Learning Higher-Order Keypoint Structures for Category-Agnostic Pose Estimation" />
+    <meta
+      property="og:description"
+      content="HyperCAPE learns a latent hypergraph over semantic keypoints for category-agnostic pose estimation. ICLR 2027."
+    />
+    <meta property="og:url" content="https://yechan99.github.io/projects/hypercape/" />
+    <meta property="og:image" content="https://yechan99.github.io/projects/hypercape/static/images/teaser.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="static/css/style.css" />
+  </head>
+  <body>
+    <img class="conference-logo" src="static/images/iclr-logo.svg" alt="ICLR" />
+    <header class="hero">
+      <div class="container">
+        <h1 class="title"><span class="name">HyperCAPE</span>: Learning Higher-Order Keypoint Structures for Category-Agnostic Pose Estimation</h1>
+        <p class="authors">
+          <a href="https://yechan99.github.io/">Yechan Hwang</a>
+          <a href="https://jaeyoonssim.github.io/">Jaeyoon Sim</a>
+          <span>Jaejin Lee</span>
+          <a href="https://wwplato.github.io/">Won Hwa Kim</a>
+        </p>
+        <p class="affiliation">Pohang University of Science and Technology (POSTECH), Pohang, South Korea</p>
+        <p class="venue">ICLR 2027</p>
+        <p class="location">San Francisco, California · April 26–30, 2027</p>
+        <nav class="links">
+          <a class="button" href="https://openreview.net/pdf?id=AJ5j74TpTA">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm0 1.5L18.5 8H14zM8 13h8v1.5H8zm0 3h8v1.5H8zm0-6h3v1.5H8z" />
+            </svg>
+            <span>Paper</span>
+          </a>
+          <a class="button" href="https://openreview.net/forum?id=AJ5j74TpTA">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 4h16v12H7.2L4 19.2zm2 2v8.4L6.4 14H18V6zm2 2h8v1.5H8zm0 3h5v1.5H8z" />
+            </svg>
+            <span>OpenReview</span>
+          </a>
+          <span class="button disabled" title="Code will be released soon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02A9.6 9.6 0 0 1 12 6.8c.85 0 1.71.12 2.51.34 1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"
+              />
+            </svg>
+            <span>Code (coming soon)</span>
+          </span>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <figure class="teaser">
+        <img
+          src="static/images/teaser.jpg"
+          alt="Query images of a horse, a dress, and a bed compared with their predefined pairwise skeletons and the higher-order structure and hyperedges learned by HyperCAPE."
+        />
+        <figcaption>
+          <strong>Pairwise vs. higher-order structural modeling for CAPE.</strong> A predefined pairwise skeleton represents keypoint dependencies
+          through relations between keypoint pairs. HyperCAPE instead learns higher-order groups that explicitly organize multiple related keypoints
+          into shared structural contexts.
+        </figcaption>
+      </figure>
+
+      <section>
+        <h2>Abstract</h2>
+        <p class="abstract">
+          Category-Agnostic Pose Estimation (CAPE) aims to localize semantic keypoints on unseen object categories. Recent CAPE methods increasingly
+          exploit structural relations among keypoints, yet existing formulations predominantly rely on pairwise graphs, which do not explicitly
+          represent group-wise structures jointly formed by multiple semantic keypoints. We propose HyperCAPE, a higher-order keypoint modeling
+          framework that induces a latent hypergraph from contextualized keypoint representations. HyperCAPE sparsely assigns each keypoint to a
+          subset of latent hyperedges, allowing related keypoints to form shared structural groups while permitting each keypoint to participate in
+          multiple relations. The learned hypergraph not only enables feature exchange through shared structural groups, but also guides coordinate
+          refinement by modeling the relative geometry of keypoints within each hyperedge. Experiments on the MP-100 benchmark show that HyperCAPE
+          outperforms existing graph-based CAPE methods, achieving gains of 1.04%p in mPCK and 2.05%p at PCK@0.05 over the strongest prior method.
+          Qualitative analyses further show that the learned hyperedges form coherent higher-order groups of structurally related keypoints across
+          unseen categories. These results highlight the benefit of learned higher-order structure for accurate category-agnostic keypoint
+          localization.
+        </p>
+      </section>
+
+      <section>
+        <h2>Method</h2>
+        <figure>
+          <img
+            src="static/images/overview.png"
+            alt="HyperCAPE architecture: image and text encoders, a transformer encoder, higher-order keypoint modeling that produces an incidence matrix, and a transformer decoder with higher-order keypoint reasoning and geometry-aware keypoint refinement."
+          />
+          <figcaption>
+            <strong>Overview of HyperCAPE.</strong> (a) A query image and keypoint descriptions are encoded and refined into keypoint coordinates
+            through a Transformer decoder. (b) Each contextualized keypoint representation is sparsely assigned to a subset of latent hyperedges,
+            forming the incidence matrix <b>H</b>. (c) Node-to-hyperedge-to-node aggregation over <b>H</b> produces higher-order keypoint
+            representations. (d) The same <b>H</b>
+            guides geometry-aware coordinate refinement using the current hyperedge geometry.
+          </figcaption>
+        </figure>
+      </section>
+
+      <section>
+        <h2>Comparison with State-of-the-Art Methods</h2>
+        <p>
+          On MP-100 under the 1-shot setting, HyperCAPE achieves the best average PCK@0.2 without relying on an annotated skeleton. Highlighted cells
+          mark the <span class="chip best">best</span>, <span class="chip second">second-best</span>, and
+          <span class="chip third">third-best</span> results.
+        </p>
+        <div class="table-block">
+          <p class="table-caption">
+            PCK@0.2 under the 1-shot setting. Baseline results follow GenCape († reproduced in this work). “Graph” denotes an external graph prior,
+            while “(Graph)” denotes a learned graph.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Method</th>
+                  <th>Support</th>
+                  <th class="num">Split 1</th>
+                  <th class="num">Split 2</th>
+                  <th class="num">Split 3</th>
+                  <th class="num">Split 4</th>
+                  <th class="num">Split 5</th>
+                  <th class="num">Avg.</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>POMNet</td>
+                  <td>Image</td>
+                  <td class="num">84.23</td>
+                  <td class="num">78.25</td>
+                  <td class="num">78.17</td>
+                  <td class="num">78.68</td>
+                  <td class="num">79.17</td>
+                  <td class="num">79.70</td>
+                </tr>
+                <tr>
+                  <td>CapeFormer</td>
+                  <td>Image</td>
+                  <td class="num">89.48</td>
+                  <td class="num">86.69</td>
+                  <td class="num">85.31</td>
+                  <td class="num">84.79</td>
+                  <td class="num">84.97</td>
+                  <td class="num">86.25</td>
+                </tr>
+                <tr>
+                  <td>ESCAPE</td>
+                  <td>Image</td>
+                  <td class="num">86.89</td>
+                  <td class="num">82.55</td>
+                  <td class="num">81.25</td>
+                  <td class="num">81.72</td>
+                  <td class="num">81.32</td>
+                  <td class="num">82.74</td>
+                </tr>
+                <tr>
+                  <td>MetaPoint+</td>
+                  <td>Image</td>
+                  <td class="num">90.43</td>
+                  <td class="num">85.59</td>
+                  <td class="num">84.52</td>
+                  <td class="num">84.34</td>
+                  <td class="num">85.96</td>
+                  <td class="num">86.17</td>
+                </tr>
+                <tr>
+                  <td>SDPNet</td>
+                  <td>Image</td>
+                  <td class="num">91.54</td>
+                  <td class="num">86.72</td>
+                  <td class="num">85.49</td>
+                  <td class="num">85.77</td>
+                  <td class="num">87.26</td>
+                  <td class="num">87.36</td>
+                </tr>
+                <tr>
+                  <td>X-Pose</td>
+                  <td>Image</td>
+                  <td class="num">89.07</td>
+                  <td class="num">85.05</td>
+                  <td class="num">85.26</td>
+                  <td class="num">85.52</td>
+                  <td class="num">85.79</td>
+                  <td class="num">86.14</td>
+                </tr>
+                <tr>
+                  <td>SCAPE</td>
+                  <td>Image</td>
+                  <td class="num">91.67</td>
+                  <td class="num">86.87</td>
+                  <td class="num best">87.29</td>
+                  <td class="num">85.01</td>
+                  <td class="num">86.92</td>
+                  <td class="num">87.55</td>
+                </tr>
+                <tr>
+                  <td>PPM+CPT</td>
+                  <td>Image</td>
+                  <td class="num">91.03</td>
+                  <td class="num">88.06</td>
+                  <td class="num">84.48</td>
+                  <td class="num third">86.73</td>
+                  <td class="num">87.40</td>
+                  <td class="num">87.54</td>
+                </tr>
+                <tr>
+                  <td>GraphCape</td>
+                  <td>Image + Graph</td>
+                  <td class="num">91.19</td>
+                  <td class="num">87.81</td>
+                  <td class="num">85.68</td>
+                  <td class="num">85.87</td>
+                  <td class="num">85.61</td>
+                  <td class="num">87.23</td>
+                </tr>
+                <tr>
+                  <td>CapeX†</td>
+                  <td>Text + Graph</td>
+                  <td class="num second">92.60</td>
+                  <td class="num third">88.59</td>
+                  <td class="num">85.87</td>
+                  <td class="num best">87.28</td>
+                  <td class="num second">89.01</td>
+                  <td class="num second">88.67</td>
+                </tr>
+                <tr>
+                  <td>CapeNext†</td>
+                  <td>Text + Graph</td>
+                  <td class="num third">92.06</td>
+                  <td class="num">88.23</td>
+                  <td class="num">85.89</td>
+                  <td class="num">86.59</td>
+                  <td class="num third">88.21</td>
+                  <td class="num third">88.20</td>
+                </tr>
+                <tr>
+                  <td>EdgeCape†</td>
+                  <td>Image + Graph</td>
+                  <td class="num">91.22</td>
+                  <td class="num">86.69</td>
+                  <td class="num">86.15</td>
+                  <td class="num">85.02</td>
+                  <td class="num">85.92</td>
+                  <td class="num">87.00</td>
+                </tr>
+                <tr>
+                  <td>GenCape</td>
+                  <td>Image (Graph)</td>
+                  <td class="num">92.05</td>
+                  <td class="num best">88.69</td>
+                  <td class="num second">86.89</td>
+                  <td class="num">85.88</td>
+                  <td class="num">87.02</td>
+                  <td class="num">88.09</td>
+                </tr>
+                <tr class="ours">
+                  <td><strong>HyperCAPE (Ours)</strong></td>
+                  <td>Text (Hypergraph)</td>
+                  <td class="num best">93.07</td>
+                  <td class="num second">88.68</td>
+                  <td class="num third">86.42</td>
+                  <td class="num second">86.74</td>
+                  <td class="num best">90.16</td>
+                  <td class="num best">89.01</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <p>
+          Under stricter thresholds, the margin over the strongest prior result grows from +0.34%p at PCK@0.2 to +2.05%p at PCK@0.05, while pairwise
+          methods stay within a narrow mPCK range regardless of how their graph is built.
+        </p>
+        <div class="table-block">
+          <p class="table-caption">
+            Comparison with graph-based methods under stricter thresholds: mPCK per split and average PCK@0.05 under the 1-shot setting.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th rowspan="2">Method</th>
+                  <th rowspan="2">Graph Type</th>
+                  <th rowspan="2">Support</th>
+                  <th class="num group" colspan="6">mPCK</th>
+                  <th class="num group">PCK@0.05</th>
+                </tr>
+                <tr>
+                  <th class="num">Split 1</th>
+                  <th class="num">Split 2</th>
+                  <th class="num">Split 3</th>
+                  <th class="num">Split 4</th>
+                  <th class="num">Split 5</th>
+                  <th class="num">Avg.</th>
+                  <th class="num">Avg.</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>CapeFormer</td>
+                  <td>None</td>
+                  <td>Image</td>
+                  <td class="num">73.66</td>
+                  <td class="num">70.78</td>
+                  <td class="num">68.83</td>
+                  <td class="num">68.88</td>
+                  <td class="num">70.93</td>
+                  <td class="num">70.61</td>
+                  <td class="num">46.04</td>
+                </tr>
+                <tr>
+                  <td>GraphCape</td>
+                  <td>Annotated (Pairwise)</td>
+                  <td>Image</td>
+                  <td class="num">75.97</td>
+                  <td class="num second">72.85</td>
+                  <td class="num">69.90</td>
+                  <td class="num">70.81</td>
+                  <td class="num">71.91</td>
+                  <td class="num">72.29</td>
+                  <td class="num">47.75</td>
+                </tr>
+                <tr>
+                  <td>CapeNext</td>
+                  <td>Annotated (Pairwise)</td>
+                  <td>Text</td>
+                  <td class="num third">77.45</td>
+                  <td class="num">71.62</td>
+                  <td class="num">70.06</td>
+                  <td class="num third">72.01</td>
+                  <td class="num third">73.35</td>
+                  <td class="num">72.90</td>
+                  <td class="num">48.18</td>
+                </tr>
+                <tr>
+                  <td>CapeX</td>
+                  <td>Annotated (Pairwise)</td>
+                  <td>Text</td>
+                  <td class="num second">77.59</td>
+                  <td class="num third">72.80</td>
+                  <td class="num">70.87</td>
+                  <td class="num second">72.73</td>
+                  <td class="num second">75.14</td>
+                  <td class="num second">73.83</td>
+                  <td class="num">49.37</td>
+                </tr>
+                <tr>
+                  <td>EdgeCape</td>
+                  <td>Refined (Pairwise)</td>
+                  <td>Image</td>
+                  <td class="num">77.18</td>
+                  <td class="num">71.79</td>
+                  <td class="num third">70.99</td>
+                  <td class="num">70.76</td>
+                  <td class="num">72.76</td>
+                  <td class="num">72.70</td>
+                  <td class="num third">49.39</td>
+                </tr>
+                <tr>
+                  <td>GenCape</td>
+                  <td>Learned (Pairwise)</td>
+                  <td>Image</td>
+                  <td class="num">76.90</td>
+                  <td class="num">72.34</td>
+                  <td class="num second">71.76</td>
+                  <td class="num">70.96</td>
+                  <td class="num">73.09</td>
+                  <td class="num third">73.01</td>
+                  <td class="num second">49.42</td>
+                </tr>
+                <tr class="ours">
+                  <td><strong>HyperCAPE (Ours)</strong></td>
+                  <td>Learned (Higher-order)</td>
+                  <td>Text</td>
+                  <td class="num best">79.44</td>
+                  <td class="num best">73.72</td>
+                  <td class="num best">71.99</td>
+                  <td class="num best">72.85</td>
+                  <td class="num best">76.32</td>
+                  <td class="num best">74.87</td>
+                  <td class="num best">51.47</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Qualitative Results</h2>
+        <figure>
+          <img
+            src="static/images/qualitative.jpg"
+            alt="Predictions of CapeX, CapeNext, HyperCAPE, and the ground truth on unseen deer, bird, and chair images."
+          />
+          <figcaption>
+            <strong>Qualitative comparison on unseen MP-100 categories.</strong> Green predictions fall within PCK@0.05 of the ground truth, red
+            predictions do not, cyan markers denote ground-truth locations, and orange segments connect incorrect predictions to their corresponding
+            ground truth.
+          </figcaption>
+        </figure>
+      </section>
+
+      <section>
+        <h2>Learned Hyperedges</h2>
+        <figure>
+          <img src="static/images/hyperedges.jpg" alt="Keypoints assigned to each of eight learned hyperedges for two deer and a kingfisher." />
+          <figcaption>
+            <strong>Visualization of learned hyperedges.</strong> Each column shows the keypoints assigned to one hyperedge across unseen samples;
+            <i>n</i>
+            is the number of assigned keypoints. Hyperedge 2 consistently captures head-related keypoints, Hyperedge 4 groups lower-body keypoints,
+            and Hyperedges 5 and 7 specialize to the right and left sides.
+          </figcaption>
+        </figure>
+      </section>
+
+      <section>
+        <h2>Ablation Study</h2>
+        <p>
+          Higher-order reasoning and geometry-aware refinement each improve over a graph-free Base model and are complementary when combined. Learned
+          higher-order structure also outperforms random, text-clustered, and learned pairwise alternatives (MP-100 Split 1).
+        </p>
+        <div class="ablation">
+          <div class="table-block">
+            <p class="table-caption">Ablation of HyperCAPE components.</p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th></th>
+                    <th class="center">Higher-order<br />reasoning</th>
+                    <th class="center">Geometry<br />refinement</th>
+                    <th class="num">mPCK</th>
+                    <th class="num">PCK@0.05</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Base</td>
+                    <td class="center"></td>
+                    <td class="center"></td>
+                    <td class="num">77.29</td>
+                    <td class="num">52.37</td>
+                  </tr>
+                  <tr>
+                    <td>w/ H.O.</td>
+                    <td class="center">✓</td>
+                    <td class="center"></td>
+                    <td class="num">78.53</td>
+                    <td class="num">54.58</td>
+                  </tr>
+                  <tr>
+                    <td>w/ Geo.</td>
+                    <td class="center"></td>
+                    <td class="center">✓</td>
+                    <td class="num">77.95</td>
+                    <td class="num">53.53</td>
+                  </tr>
+                  <tr class="ours">
+                    <td><strong>HyperCAPE</strong></td>
+                    <td class="center">✓</td>
+                    <td class="center">✓</td>
+                    <td class="num"><strong>79.44</strong></td>
+                    <td class="num"><strong>55.45</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="table-block">
+            <p class="table-caption">Ablation of structural modeling.</p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Structure</th>
+                    <th class="num">mPCK</th>
+                    <th class="num">PCK@0.05</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Base</td>
+                    <td class="num">77.29</td>
+                    <td class="num">52.37</td>
+                  </tr>
+                  <tr>
+                    <td>Random <i>H</i></td>
+                    <td class="num">76.98</td>
+                    <td class="num">51.77</td>
+                  </tr>
+                  <tr>
+                    <td>Text <i>k</i>-means <i>H</i></td>
+                    <td class="num">78.25</td>
+                    <td class="num">53.73</td>
+                  </tr>
+                  <tr>
+                    <td>Learned pairwise</td>
+                    <td class="num">78.69</td>
+                    <td class="num">54.47</td>
+                  </tr>
+                  <tr class="ours">
+                    <td><strong>HyperCAPE</strong></td>
+                    <td class="num"><strong>79.44</strong></td>
+                    <td class="num"><strong>55.45</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Conclusion</h2>
+        <p>
+          We proposed HyperCAPE, a category-agnostic pose estimation framework that learns higher-order relations among semantic keypoints through a
+          learned hypergraph. By grouping related keypoints into shared hyperedges, HyperCAPE enables hypergraph-based feature reasoning and
+          geometry-aware coordinate refinement without relying on a predefined pairwise skeleton. Experiments on MP-100 show that HyperCAPE
+          outperforms existing graph-based CAPE methods, with larger gains under stricter localization thresholds. Qualitative analyses further show
+          that the learned hyperedges form coherent structural groups across diverse unseen samples and categories. These results demonstrate the
+          benefit of higher-order structural modeling over pairwise keypoint graphs for category-agnostic pose estimation.
+        </p>
+      </section>
+
+      <section>
+        <div class="bibtex-head">
+          <h2>BibTeX</h2>
+          <button type="button" id="copy-bibtex">Copy</button>
+        </div>
+        <pre id="bibtex"><code>@inproceedings{hwang2027hypercape,
+  title     = {Hyper{CAPE}: Learning Higher-Order Keypoint Structures for Category-Agnostic Pose Estimation},
+  author    = {Yechan Hwang and Jaeyoon Sim and Jaejin Lee and Won Hwa Kim},
+  booktitle = {The Fifteenth International Conference on Learning Representations},
+  year      = {2027},
+  url       = {https://openreview.net/forum?id=AJ5j74TpTA}
+}</code></pre>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <a href="https://yechan99.github.io/publications/">← Back to publications</a>
+        <p class="credit">
+          Header photo:
+          <a href="https://commons.wikimedia.org/wiki/File:GoldenGateBridge-001.jpg">Golden Gate Bridge</a> by Rich Niewiroski Jr.,
+          <a href="https://creativecommons.org/licenses/by/2.5/">CC BY 2.5</a>, via Wikimedia Commons.
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      document.getElementById("copy-bibtex").addEventListener("click", function () {
+        var button = this;
+        navigator.clipboard.writeText(document.querySelector("#bibtex code").textContent).then(function () {
+          button.textContent = "Copied!";
+          setTimeout(function () {
+            button.textContent = "Copy";
+          }, 1500);
+        });
+      });
+    </script>
+  </body>
+</html>
