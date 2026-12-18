@@ -823,6 +823,18 @@ footer.sticky-bottom {
   }
 }
 
+// Publication BibTeX blocks: neutral gray instead of the theme tint, so they don't add more pink to the page.
+.publications div.bibtex pre {
+  color: var(--global-text-color);
+  background-color: var(--global-bibtex-bg-color);
+}
+
+// Rouge colors strings (.s) and cite keys (.nl) red; keep them in the plain text color.
+.publications div.bibtex pre .s,
+.publications div.bibtex pre .nl {
+  color: var(--global-text-color);
+}
+
 // Rouge Color Customization
 figure.highlight {
   margin: 0 0 1rem;
