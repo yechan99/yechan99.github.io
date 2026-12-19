@@ -2,7 +2,7 @@
 layout: about
 title: about
 permalink: /
-subtitle: Ph.D. Student in CSE @ <a href="https://mip.postech.ac.kr">MIP Lab</a>, POSTECH
+subtitle: Ph.D. Student in Computer Science and Engineering, POSTECH
 
 profile:
   align: right
@@ -15,14 +15,13 @@ profile:
 
 news: true # includes a list of news items
 selected_papers: true # includes a list of papers marked as "selected={true}"
-social: true # includes social icons at the bottom of the page
+cv_pdf: CV_yechan.pdf # shown as a button under the introduction, next to the email and profile links
+social: false # the same links are already shown under the introduction
 ---
 
-Hello, I am a M.S./Ph.D. integrated student in the <a href="https://mip.postech.ac.kr">Medical Information Processing (MIP) lab</a> at Pohang University of Science and Technology (POSTECH) under the supervision of Professor <a href="https://wwplato.github.io"> Won Hwa Kim</a>.
+I am a member of the [Medical Information Processing (MIP) Lab](https://mip.postech.ac.kr), advised by Prof. [Won Hwa Kim](https://wwplato.github.io/).
 
-My research interests include graph machine learning, medical imaging, and computer vision. Recently, I have been particularly interested in employing machine learning methods to diagnose and understand diseases.
-
-Please find my [Curriculum Vitae](../assets/pdf/CV_yechan.pdf) here.
+My research focuses on geometric and topological deep learning, particularly graph and higher-order representation learning, structure learning, and spectral and multiscale methods. I also work on generative modeling, from motion to brain networks. My work spans computer vision, medical image analysis, and brain network analysis.
 
 <!-- ##### Research Interest
 - Time Series Analysis
