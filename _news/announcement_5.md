@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-Won the Bronze Prize at the Samsung HumanTech Paper Award. :trophy:
+Won the Bronze Prize at the 32nd Samsung Humantech Paper Award. :trophy:
