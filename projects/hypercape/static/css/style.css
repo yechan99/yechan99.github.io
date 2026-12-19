@@ -162,22 +162,23 @@ a:hover {
 }
 
 .venue {
-  margin: 0 0 16px;
-  font-size: 1.15rem;
+  margin: 0 0 20px;
 }
 
-/* Highlighter mark, matching the award highlight on the homepage. */
-.venue-mark {
-  padding: 0.05em 0.25em 0.1em;
-  font-size: 1.6rem;
-  font-weight: 800;
-  background-image: linear-gradient(to bottom, transparent 52%, var(--accent-soft) 52%);
-  background-repeat: no-repeat;
-}
-
-.venue-place {
-  margin-left: 10px;
-  color: var(--muted);
+.venue-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 20px;
+  border: 1px solid rgba(181, 9, 172, 0.35);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--accent);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-transform: uppercase;
 }
 
 .links {
@@ -564,11 +565,6 @@ footer {
 
   .title {
     font-size: 1.7rem;
-  }
-
-  .venue-place {
-    display: block;
-    margin-left: 0;
   }
 
   .conference-logo {
