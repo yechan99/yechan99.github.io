@@ -26,7 +26,9 @@ layout: default
           <a href="{{ page.cv_pdf | prepend: '/assets/pdf/' | relative_url }}"><i class="fa-solid fa-file-lines"></i> CV</a>
         {% endif %}
         {% if site.email %}
-          <a href="mailto:{{ site.email | encode_email }}"><i class="fa-solid fa-envelope"></i> Email</a>
+          <button type="button" id="copy-email" data-email="{{ site.email | encode_email }}" title="Copy email address">
+            <i class="fa-solid fa-envelope"></i> <span aria-live="polite">Email</span>
+          </button>
         {% endif %}
         {% if site.scholar_userid %}
           <a href="https://scholar.google.com/citations?user={{ site.scholar_userid }}"><i class="ai ai-google-scholar"></i> Google Scholar</a>
@@ -91,3 +93,27 @@ layout: default
     {% endif %}
   </article>
 </div>
+
+{% if site.email %}
+  <script>
+    // Copies the address instead of opening a mail app. If the browser blocks copying, show the address so it can be selected.
+    (function () {
+      const button = document.getElementById('copy-email');
+      const label = button.querySelector('span');
+      const email = decodeURIComponent(button.dataset.email);
+      let timer;
+      button.addEventListener('click', async function () {
+        clearTimeout(timer);
+        try {
+          await navigator.clipboard.writeText(email);
+          label.textContent = 'Copied!';
+          timer = setTimeout(function () {
+            label.textContent = 'Email';
+          }, 1500);
+        } catch (error) {
+          label.textContent = email;
+        }
+      });
+    })();
+  </script>
+{% endif %}

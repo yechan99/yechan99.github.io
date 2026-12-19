@@ -249,12 +249,15 @@ ul.task-list input[type="checkbox"] {
     gap: 0.5rem;
     margin-top: 1.5rem;
 
-    a {
+    a,
+    button {
       padding: 0.35rem 0.8rem;
       border: 1px solid var(--global-divider-color);
       border-radius: 999px;
+      background: transparent;
       color: var(--global-text-color);
       font-size: 0.875rem;
+      font-weight: 300;
       white-space: nowrap;
 
       i {
