@@ -276,6 +276,12 @@ ul.task-list input[type="checkbox"] {
     letter-spacing: -0.01em;
   }
 
+  .news th,
+  .news td {
+    padding-top: 0.3rem;
+    padding-bottom: 0.3rem;
+  }
+
   .news th {
     width: 7rem !important; // overrides the inline width from news.liquid
     padding-left: 0;
