@@ -2,7 +2,6 @@
 layout: about
 title: about
 permalink: /
-subtitle: Ph.D. Student in Computer Science and Engineering, POSTECH
 
 profile:
   align: right
@@ -19,7 +18,7 @@ cv_pdf: CV_yechan.pdf # shown as a button under the introduction, next to the em
 social: false # the same links are already shown under the introduction
 ---
 
-I am a member of the [Medical Information Processing (MIP) Lab](https://mip.postech.ac.kr), advised by Prof. [Won Hwa Kim](https://wwplato.github.io/).
+I am a Ph.D. student in Computer Science and Engineering at POSTECH, advised by Prof. [Won Hwa Kim](https://wwplato.github.io/) in the [Medical Information Processing (MIP) Lab](https://mip.postech.ac.kr).
 
 My research focuses on geometric and topological deep learning, particularly graph and higher-order representation learning, structure learning, and spectral and multiscale methods. I also work on generative modeling, from motion to brain networks. My work spans computer vision, medical image analysis, and brain network analysis.
 
